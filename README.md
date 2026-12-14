@@ -44,4 +44,4 @@ Currently in development. Starting with SYRA Documents.
 
 
 SYRA AI  
-Created by Grecia.
+Created by Grecia
