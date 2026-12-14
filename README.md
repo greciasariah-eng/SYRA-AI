@@ -1,27 +1,47 @@
-
 # SYRA AI
-# More possibilities. One intelligent platform.
+# One intelligent platform. More possibilities.
 
-SYRA AI is a project I started with the idea of creating an AI assistant that can help people with different tasks, all in one place.
+SYRA AI is a project focused on building an intelligent platform that brings different AI capabilities into one place.
 
-I want to build something that goes beyond a simple chatbot. A platform where people can ask questions, learn new things, work with documents, write, research, explore ideas, work with code, and much more.
+The first product I'm developing is **SYRA Documents**, an AI-powered tool designed to help people understand and work with their documents in a smarter and easier way.
 
-My goal is to make artificial intelligence easier to use and bring different AI capabilities together in one simple and intuitive experience.
+The goal is to create an experience where users can upload documents, ask questions, explore information, generate summaries, and get answers based on the content of their files.
 
-I'm building SYRA AI from the ground up, exploring new technologies and learning how to turn an idea into a real product.
+I want to build SYRA AI from the ground up, focusing on real functionality, thoughtful design, and reliable technology.
 
-# What I'm building
+# First Product: SYRA Documents
 
-An AI-powered web platform with conversational AI, document analysis, coding assistance, research tools, image capabilities, and more.
+The initial version will focus on:
+
+- **Document Analysis:** Upload and analyze PDF files.
+- **AI-Powered Questions:** Ask questions and receive answers based on document content.
+- **Smart Summaries:** Generate clear summaries of long documents.
+- **Source References:** Identify the pages used to generate answers.
+- **Information Retrieval:** Find relevant information within documents.
+
+# Future Development
+
+SYRA AI is planned to grow into a broader AI platform, with additional capabilities such as:
+
+- SYRA Chat — General AI assistant.
+- SYRA Code — Coding assistance.
+- SYRA Research — AI-powered research.
+- SYRA Vision — Image understanding.
+- SYRA Study — Learning and study tools.
 
 # Technology
 
-React · TypeScript · Python · FastAPI · AI Models · PostgreSQL
+- Python
+- FastAPI
+- React
+- TypeScript
+- PostgreSQL
 
 # Project Status
 
-Currently in development.
+Currently in development. Starting with SYRA Documents.
 
 
-SYRA AI
-Created by Grecia
+
+SYRA AI  
+Created by Grecia.
