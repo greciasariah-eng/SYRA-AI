@@ -1,20 +1,27 @@
 
 # SYRA AI
-# A simpler way to work with information
+# More possibilities. One intelligent platform.
 
-SYRA AI is a project that started from my interest in artificial intelligence and my desire to find new ways to make technology useful in everyday life.
+SYRA AI is a project I started with the idea of creating an AI assistant that can help people with different tasks, all in one place.
 
-The idea is to create a platform where people can work with their documents more easily. Instead of spending so much time searching through pages, users will be able to ask questions, get answers, create summaries, and find the information they need with the help of AI
+I want to build something that goes beyond a simple chatbot. A platform where people can ask questions, learn new things, work with documents, write, research, explore ideas, work with code, and much more.
 
-I want SYRA AI to be a practical and easy-to-use tool that makes a real difference for the people who use it.
+My goal is to make artificial intelligence easier to use and bring different AI capabilities together in one simple and intuitive experience.
 
-This project is also an opportunity for me to improve my programming skills, explore new technologies, and turn an idea into something real.
+I'm building SYRA AI from the ground up, exploring new technologies and learning how to turn an idea into a real product.
 
-# Technologies
-React · TypeScript · Python · FastAPI · OpenAI API · PostgreSQL
+# What I'm building
+
+An AI-powered web platform with conversational AI, document analysis, coding assistance, research tools, image capabilities, and more.
+
+# Technology
+
+React · TypeScript · Python · FastAPI · AI Models · PostgreSQL
 
 # Project Status
-Currently in development
+
+Currently in development.
+
 
 SYRA AI
-Created by Grecia.
+Created by Grecia
