@@ -1,47 +1,75 @@
-# SYRA AI
-# One intelligent platform. More possibilities.
+# React + TypeScript + Vite
 
-SYRA AI is a project focused on building an intelligent platform that brings different AI capabilities into one place.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-The first product I'm developing is **SYRA Documents**, an AI-powered tool designed to help people understand and work with their documents in a smarter and easier way.
+Currently, two official plugins are available:
 
-The goal is to create an experience where users can upload documents, ask questions, explore information, generate summaries, and get answers based on the content of their files.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-I want to build SYRA AI from the ground up, focusing on real functionality, thoughtful design, and reliable technology.
+## React Compiler
 
-# First Product: SYRA Documents
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-The initial version will focus on:
+## Expanding the ESLint configuration
 
-- **Document Analysis:** Upload and analyze PDF files.
-- **AI-Powered Questions:** Ask questions and receive answers based on document content.
-- **Smart Summaries:** Generate clear summaries of long documents.
-- **Source References:** Identify the pages used to generate answers.
-- **Information Retrieval:** Find relevant information within documents.
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-# Future Development
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-SYRA AI is planned to grow into a broader AI platform, with additional capabilities such as:
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-- SYRA Chat — General AI assistant.
-- SYRA Code — Coding assistance.
-- SYRA Research — AI-powered research.
-- SYRA Vision — Image understanding.
-- SYRA Study — Learning and study tools.
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-# Technology
+```
 
-- Python
-- FastAPI
-- React
-- TypeScript
-- PostgreSQL
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-# Project Status
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-Currently in development. Starting with SYRA Documents.
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-
-
-SYRA AI  
-Created by Grecia
+```
