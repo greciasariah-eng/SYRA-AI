@@ -1,6 +1,7 @@
-
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from typing import Literal
 import pymupdf
 import asyncio
 import json
@@ -11,7 +12,7 @@ import urllib.error
 app = FastAPI(
     title="SYRA Documents",
     description="An AI-powered bilingual document understanding platform.",
-    version="0.3.0"
+    version="0.4.0"
 )
 
 OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
@@ -29,6 +30,19 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+# CHAT MODELS
+
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class ChatRequest(BaseModel):
+    messages: list[ChatMessage]
+
+
+# DOCUMENT ANALYSIS
 
 def analyze_with_ollama(document_text):
 
@@ -137,13 +151,96 @@ DOCUMENT CONTENT:
         )
 
 
+# AI CHAT ASSISTANT
+
+def chat_with_ollama(messages):
+
+    conversation = ""
+
+    for message in messages[-12:]:
+        speaker = "User" if message.role == "user" else "SYRA"
+        conversation += f"{speaker}: {message.content}\n"
+
+    prompt = f"""
+You are SYRA, an intelligent and helpful AI assistant.
+
+Your responsibilities:
+- Answer general questions.
+- Help with programming and technology.
+- Explain difficult topics step by step.
+- Help with writing, learning, mathematics, and problem solving.
+- Respond in the same language as the user.
+- Maintain the context of the conversation.
+- Be honest when you do not know something.
+- Never invent facts.
+
+Conversation:
+{conversation}
+
+SYRA:
+"""
+
+    payload = {
+        "model": MODEL_NAME,
+        "prompt": prompt,
+        "stream": False,
+        "options": {
+            "temperature": 0.3,
+            "num_predict": 700
+        }
+    }
+
+    request = urllib.request.Request(
+        OLLAMA_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+
+    try:
+        with urllib.request.urlopen(request, timeout=300) as response:
+            result = json.loads(response.read().decode("utf-8"))
+
+        answer = result.get("response", "").strip()
+
+        if not answer:
+            raise HTTPException(
+                status_code=502,
+                detail="The AI returned an empty response."
+            )
+
+        return answer
+
+    except urllib.error.HTTPError as error:
+        print("OLLAMA CHAT HTTP ERROR:", error.read().decode("utf-8", errors="replace"))
+        raise HTTPException(
+            status_code=502,
+            detail="The AI assistant could not complete your request."
+        )
+
+    except urllib.error.URLError:
+        raise HTTPException(
+            status_code=503,
+            detail="Could not connect to Ollama. Make sure Ollama is running."
+        )
+
+    except TimeoutError:
+        raise HTTPException(
+            status_code=504,
+            detail="The AI response took too long. Please try again."
+        )
+
+
+# API ROUTES
+
 @app.get("/")
 def home():
     return {
         "message": "Welcome to SYRA Documents!",
         "status": "running",
         "ai_model": MODEL_NAME,
-        "languages": ["English", "Spanish"]
+        "languages": ["English", "Spanish"],
+        "version": "0.4.0"
     }
 
 
@@ -151,6 +248,38 @@ def home():
 def health_check():
     return {
         "status": "healthy"
+    }
+
+
+@app.post("/chat")
+async def chat(request: ChatRequest):
+
+    if not request.messages:
+        raise HTTPException(
+            status_code=400,
+            detail="At least one message is required."
+        )
+
+    if not request.messages[-1].content.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="The message cannot be empty."
+        )
+
+    if request.messages[-1].role != "user":
+        raise HTTPException(
+            status_code=400,
+            detail="The last message must be from the user."
+        )
+
+    answer = await asyncio.to_thread(
+        chat_with_ollama,
+        request.messages
+    )
+
+    return {
+        "response": answer,
+        "model": MODEL_NAME
     }
 
 
