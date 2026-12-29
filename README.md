@@ -1,6 +1,6 @@
 <div align="center">
 
- SYRA AI
+# SYRA AI
 
 **Intelligent document understanding meets conversational AI.**
 
@@ -10,15 +10,15 @@ A full-stack AI workspace built with React, TypeScript, Python and FastAPI.
 
 ---
 
- Overview
+## Overview
 
 SYRA AI is a full-stack application designed to make information more accessible through artificial intelligence.
 
 It combines PDF document processing, bilingual summaries and a conversational AI assistant in a single workspace. The project explores how modern AI can simplify the way users interact with information.
 
- Key Features
+## Key Features
 
-Document intelligence
+**Document intelligence**
 
 - PDF upload and text extraction.
 - AI-generated document summaries.
@@ -26,35 +26,35 @@ Document intelligence
 - Original language identification.
 - English and Spanish summaries.
 
-Conversational AI
+**Conversational AI**
 
 - Interactive AI assistant.
 - Natural language conversations.
 - General-purpose questions and explanations.
 
- Document workspace
+**Document workspace**
 
 - Dedicated document library interface.
 - Access to analyzed document information.
 - Integrated navigation between documents and AI conversations.
 
- How It Works
+## How It Works
 
- Document analysis
+### Document analysis
 
 1. The user uploads a PDF document.
 2. The backend extracts its text using PyMuPDF.
 3. The AI analyzes the extracted content.
 4. SYRA returns the document type, original language and summaries in English and Spanish.
 
- AI Assistant
+### AI Assistant
 
 1. The user enters a question.
 2. The React frontend sends the message to the FastAPI backend.
 3. The backend processes the conversation through the AI integration.
 4. The response is displayed in the assistant interface.
 
- Technology Stack
+## Technology Stack
 
 | Layer | Technologies |
 |---|---|
@@ -63,7 +63,7 @@ Conversational AI
 | Document processing | PyMuPDF |
 | Development | Git, GitHub, npm, ESLint |
 
- Architecture
+## Architecture
 
 ```text
              React + TypeScript
@@ -74,7 +74,7 @@ Conversational AI
              PyMuPDF       Analysis & Chat
 ```
 
- Project Structure
+## Project Structure
 
 ```text
 SYRA-AI/
@@ -93,7 +93,7 @@ SYRA-AI/
 └── vite.config.ts
 ```
 
- Run Locally
+## Run Locally
 
 Clone the repository:
 
@@ -133,7 +133,7 @@ The AI features may require additional environment configuration.
 | POST | `/upload-pdf` | PDF processing and analysis |
 | POST | `/chat` | AI conversations |
 
- Future Improvements
+## Future Improvements
 
 - Persistent document storage.
 - User authentication.
@@ -143,7 +143,7 @@ The AI features may require additional environment configuration.
 - Conversation history.
 - Automated testing and deployment.
 
- Project Status
+## Project Status
 
 SYRA AI is under active development. The project focuses on building a practical, integrated AI workspace while exploring full-stack software engineering and intelligent document processing.
 
