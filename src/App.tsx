@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent, KeyboardEvent } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import logo from "./assets/logo-new.png";
 import "./App.css";
 
@@ -203,7 +205,9 @@ function App() {
     }
   }
 
-  function handleChatKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+  function handleChatKeyDown(
+    event: KeyboardEvent<HTMLTextAreaElement>
+  ) {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       event.currentTarget.form?.requestSubmit();
@@ -287,7 +291,9 @@ function App() {
         {activeView === "overview" && (
           <>
             <section className="welcome">
-              <p className="eyebrow">YOUR DOCUMENTS, UNDERSTOOD.</p>
+              <p className="eyebrow">
+                YOUR DOCUMENTS, UNDERSTOOD.
+              </p>
 
               <h1>
                 Make sense of
@@ -335,20 +341,27 @@ function App() {
                       onClick={handleUpload}
                       disabled={loading}
                     >
-                      {loading ? "Processing document..." : "Analyze document"}
+                      {loading
+                        ? "Processing document..."
+                        : "Analyze document"}
                     </button>
                   </>
                 )}
 
                 {loading && (
                   <p className="processing-message">
-                    SYRA is reading and analyzing your document. Please wait...
+                    SYRA is reading and analyzing your document.
+                    Please wait...
                   </p>
                 )}
 
-                {error && <p className="error-message">{error}</p>}
+                {error && (
+                  <p className="error-message">{error}</p>
+                )}
 
-                <span className="file-note">PDF files only</span>
+                <span className="file-note">
+                  PDF files only
+                </span>
               </div>
             </section>
 
@@ -356,21 +369,29 @@ function App() {
               <section className="results-section">
                 <div className="results-heading">
                   <div>
-                    <p className="eyebrow">AI DOCUMENT ANALYSIS</p>
+                    <p className="eyebrow">
+                      AI DOCUMENT ANALYSIS
+                    </p>
                     <h2>Document overview</h2>
                   </div>
-                  <span className="success-label">✓ Analysis complete</span>
+                  <span className="success-label">
+                    ✓ Analysis complete
+                  </span>
                 </div>
 
                 <div className="document-info">
                   <div className="info-card">
                     <span>DOCUMENT TYPE</span>
-                    <strong>{result.analysis.document_type}</strong>
+                    <strong>
+                      {result.analysis.document_type}
+                    </strong>
                   </div>
 
                   <div className="info-card">
                     <span>ORIGINAL LANGUAGE</span>
-                    <strong>{result.analysis.original_language}</strong>
+                    <strong>
+                      {result.analysis.original_language}
+                    </strong>
                   </div>
 
                   <div className="info-card">
@@ -415,7 +436,9 @@ function App() {
               </div>
               <span className="success-label">
                 {documents.length}{" "}
-                {documents.length === 1 ? "document" : "documents"}
+                {documents.length === 1
+                  ? "document"
+                  : "documents"}
               </span>
             </div>
 
@@ -437,7 +460,10 @@ function App() {
             ) : (
               <div className="document-list">
                 {documents.map((document) => (
-                  <article className="document-row" key={document.id}>
+                  <article
+                    className="document-row"
+                    key={document.id}
+                  >
                     <div className="document-icon">PDF</div>
 
                     <div className="document-details">
@@ -447,7 +473,9 @@ function App() {
                         {document.total_pages} pages
                       </span>
                       <small>
-                        {new Date(document.analyzedAt).toLocaleString()}
+                        {new Date(
+                          document.analyzedAt
+                        ).toLocaleString()}
                       </small>
                     </div>
 
@@ -460,7 +488,9 @@ function App() {
 
                     <button
                       className="delete-document-button"
-                      onClick={() => deleteDocument(document.id)}
+                      onClick={() =>
+                        deleteDocument(document.id)
+                      }
                       aria-label={`Delete ${document.filename}`}
                       title="Delete document"
                     >
@@ -482,7 +512,10 @@ function App() {
             </div>
 
             <div className="chat-panel">
-              <div className="chat-messages" ref={chatMessagesRef}>
+              <div
+                className="chat-messages"
+                ref={chatMessagesRef}
+              >
                 {chatMessages.map((message, index) => (
                   <div
                     className={`chat-message ${
@@ -493,8 +526,20 @@ function App() {
                     key={index}
                   >
                     <div className="message-content">
-                      {message.role === "user" && <span>You</span>}
-                      <p>{message.content}</p>
+                      {message.role === "user" ? (
+                        <>
+                          <span>You</span>
+                          <p>{message.content}</p>
+                        </>
+                      ) : (
+                        <div className="markdown-content">
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm]}
+                          >
+                            {message.content}
+                          </ReactMarkdown>
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -502,17 +547,24 @@ function App() {
                 {chatLoading && (
                   <div className="chat-message assistant-message">
                     <div className="message-content">
-                      <p className="typing-indicator">Thinking...</p>
+                      <p className="typing-indicator">
+                        Thinking...
+                      </p>
                     </div>
                   </div>
                 )}
               </div>
 
               {chatError && (
-                <p className="error-message chat-error">{chatError}</p>
+                <p className="error-message chat-error">
+                  {chatError}
+                </p>
               )}
 
-              <form className="chat-form" onSubmit={handleSendMessage}>
+              <form
+                className="chat-form"
+                onSubmit={handleSendMessage}
+              >
                 <textarea
                   ref={chatInputRef}
                   value={chatInput}
@@ -526,7 +578,9 @@ function App() {
                 <button
                   type="submit"
                   className="chat-send-button"
-                  disabled={chatLoading || !chatInput.trim()}
+                  disabled={
+                    chatLoading || !chatInput.trim()
+                  }
                   aria-label="Send message"
                 >
                   {chatLoading ? "..." : "↑"}
@@ -534,8 +588,9 @@ function App() {
               </form>
 
               <p className="chat-disclaimer">
-                SYRA can make mistakes. Verify important information.
-                Press Enter to send · Shift + Enter for a new line.
+                SYRA can make mistakes. Verify important
+                information. Press Enter to send · Shift +
+                Enter for a new line.
               </p>
             </div>
           </section>

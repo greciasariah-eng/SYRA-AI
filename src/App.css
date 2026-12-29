@@ -978,3 +978,130 @@ button {
     letter-spacing: 1px;
   }
 }
+
+/* SYRA AI Assistant — Markdown */
+
+.markdown-content {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.markdown-content p {
+  margin: 0 0 14px;
+  white-space: normal;
+}
+
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+  color: #f2f2f2;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 22px 0 10px;
+}
+
+.markdown-content h1:first-child,
+.markdown-content h2:first-child,
+.markdown-content h3:first-child,
+.markdown-content h4:first-child {
+  margin-top: 0;
+}
+
+.markdown-content h1 {
+  font-size: 24px;
+}
+
+.markdown-content h2 {
+  font-size: 21px;
+}
+
+.markdown-content h3 {
+  font-size: 18px;
+}
+
+.markdown-content h4 {
+  font-size: 16px;
+}
+
+.markdown-content strong {
+  color: #e5e5e5;
+  font-weight: 700;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: 24px;
+  margin: 10px 0 16px;
+}
+
+.markdown-content li {
+  margin-bottom: 8px;
+}
+
+.markdown-content li::marker {
+  color: #a0a0a0;
+}
+
+.markdown-content code {
+  background: #252525;
+  color: #dedede;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+
+.markdown-content pre {
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 14px;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+}
+
+.markdown-content pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.markdown-content blockquote {
+  border-left: 3px solid #777;
+  padding-left: 14px;
+  margin: 14px 0;
+  color: #b0b0b0;
+}
+
+.markdown-content a {
+  color: #c0c0c0;
+  text-decoration: underline;
+}
+
+.markdown-content table {
+  border-collapse: collapse;
+  margin: 14px 0;
+  display: block;
+  overflow-x: auto;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid #333;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.markdown-content th {
+  background: #252525;
+  color: #f2f2f2;
+}
+
+.markdown-content hr {
+  border: 0;
+  border-top: 1px solid #333;
+  margin: 20px 0;
+}
