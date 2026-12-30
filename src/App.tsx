@@ -817,13 +817,6 @@ function App() {
                   {chatLoading ? "..." : "↑"}
                 </button>
               </form>
-
-              <p className="chat-disclaimer">
-                SYRA can make mistakes. Verify
-                important information. Press
-                Enter to send · Shift + Enter
-                for a new line.
-              </p>
             </div>
           </section>
         )}

@@ -111,7 +111,35 @@ button {
 /* NEW CHAT BUTTON */
 
 .new-chat-button {
-  display: none;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 13px;
+  margin: 7px 0 0;
+  padding: 13px 12px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #c5c8ce;
+  text-align: left;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.new-chat-button:hover:not(:disabled) {
+  background: transparent;
+  color: #ffffff;
+}
+
+.new-chat-button:focus,
+.new-chat-button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.new-chat-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
 }
 
 .sidebar-bottom {
@@ -829,15 +857,6 @@ button {
   font-size: 12px;
 }
 
-.chat-disclaimer {
-  flex-shrink: 0;
-  margin: 13px 0 17px;
-  color: #666a73;
-  font-size: 9px;
-  line-height: 1.7;
-  text-align: center;
-}
-
 /* MARKDOWN */
 
 .markdown-content {
@@ -1281,12 +1300,6 @@ button {
     height: 39px;
     border-radius: 50%;
     font-size: 22px;
-  }
-
-  .chat-disclaimer {
-    margin: 13px 5px 18px;
-    font-size: 9px;
-    line-height: 1.6;
   }
 
   /* Documents */
