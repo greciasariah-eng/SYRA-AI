@@ -1,9 +1,29 @@
 import { useEffect, useRef, useState } from "react";
-import type { ChangeEvent, FormEvent, KeyboardEvent } from "react";
+import type {
+  ChangeEvent,
+  FormEvent,
+  KeyboardEvent,
+} from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import logo from "./assets/logo-new.png";
 import "./App.css";
+
+const API_URL = "http://192.168.1.11:8000";
+
+// Generate IDs with support for mobile browsers.
+function createId(): string {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
+    return crypto.randomUUID();
+  }
+
+  return `${Date.now()}-${Math.random()
+    .toString(36)
+    .slice(2, 11)}`;
+}
 
 interface DocumentAnalysis {
   document_type: string;
@@ -32,52 +52,125 @@ const INITIAL_GREETING =
   "Hello! I'm SYRA, your AI assistant. You can ask me questions, explore ideas, or learn about different topics. How can I help you today?";
 
 function App() {
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [selectedFile, setSelectedFile] =
+    useState<File | null>(null);
+
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<DocumentResult | null>(null);
+
+  const [result, setResult] =
+    useState<DocumentResult | null>(null);
+
   const [error, setError] = useState("");
 
   const [activeView, setActiveView] = useState<
     "overview" | "documents" | "assistant"
   >("assistant");
 
-  const [documents, setDocuments] = useState<SavedDocument[]>(() => {
-    try {
-      const saved = localStorage.getItem("syra-documents");
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [documents, setDocuments] =
+    useState<SavedDocument[]>(() => {
+      try {
+        const saved =
+          localStorage.getItem("syra-documents");
 
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+        return saved ? JSON.parse(saved) : [];
+      } catch {
+        return [];
+      }
+    });
+
+  const [chatMessages, setChatMessages] =
+    useState<ChatMessage[]>(() => {
+      try {
+        const savedMessages =
+          localStorage.getItem("syra-chat-messages");
+
+        return savedMessages
+          ? JSON.parse(savedMessages)
+          : [];
+      } catch {
+        return [];
+      }
+    });
+
   const [chatInput, setChatInput] = useState("");
-  const [chatLoading, setChatLoading] = useState(false);
-  const [chatError, setChatError] = useState("");
+  const [chatLoading, setChatLoading] =
+    useState(false);
+  const [chatError, setChatError] =
+    useState("");
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const chatMessagesRef = useRef<HTMLDivElement>(null);
-  const chatInputRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef =
+    useRef<HTMLInputElement>(null);
+
+  const chatMessagesRef =
+    useRef<HTMLDivElement>(null);
+
+  const chatInputRef =
+    useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    localStorage.setItem("syra-documents", JSON.stringify(documents));
+    try {
+      localStorage.setItem(
+        "syra-documents",
+        JSON.stringify(documents)
+      );
+    } catch {
+      // The app continues working if storage is unavailable.
+    }
   }, [documents]);
 
   useEffect(() => {
-    const messagesContainer = chatMessagesRef.current;
+    try {
+      localStorage.setItem(
+        "syra-chat-messages",
+        JSON.stringify(chatMessages)
+      );
+    } catch {
+      // The chat continues working if storage is unavailable.
+    }
+  }, [chatMessages]);
 
-    if (messagesContainer) {
-      messagesContainer.scrollTo({
-        top: messagesContainer.scrollHeight,
+  useEffect(() => {
+    const container = chatMessagesRef.current;
+
+    if (container) {
+      container.scrollTo({
+        top: container.scrollHeight,
         behavior: "smooth",
       });
     }
-  }, [chatMessages, chatLoading]);
+  }, [chatMessages, chatLoading, activeView]);
 
-  function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
+  // Start a completely new chat.
+  function handleNewChat() {
+    if (chatLoading) return;
+
+    setChatMessages([]);
+    setChatInput("");
+    setChatError("");
+    setActiveView("assistant");
+
+    if (chatInputRef.current) {
+      chatInputRef.current.value = "";
+      chatInputRef.current.style.height = "42px";
+    }
+
+    if (chatMessagesRef.current) {
+      chatMessagesRef.current.scrollTop = 0;
+    }
+  }
+
+  function handleFileChange(
+    event: ChangeEvent<HTMLInputElement>
+  ) {
     const file = event.target.files?.[0];
 
-    if (file && file.type === "application/pdf") {
+    if (
+      file &&
+      (
+        file.type === "application/pdf" ||
+        file.name.toLowerCase().endsWith(".pdf")
+      )
+    ) {
       setSelectedFile(file);
       setResult(null);
       setError("");
@@ -99,25 +192,32 @@ function App() {
     formData.append("file", selectedFile);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/upload-pdf", {
-        method: "POST",
-        body: formData,
-      });
+      const response = await fetch(
+        `${API_URL}/upload-pdf`,
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
 
       if (!response.ok) {
-        const errorData = await response.json().catch(() => null);
+        const errorData =
+          await response.json().catch(() => null);
+
         throw new Error(
-          errorData?.detail || "Unable to process the document."
+          errorData?.detail ||
+            "Unable to process the document."
         );
       }
 
-      const data: DocumentResult = await response.json();
+      const data: DocumentResult =
+        await response.json();
 
       setResult(data);
 
       const savedDocument: SavedDocument = {
         ...data,
-        id: crypto.randomUUID(),
+        id: createId(),
         analyzedAt: new Date().toISOString(),
       };
 
@@ -140,13 +240,17 @@ function App() {
     event: ChangeEvent<HTMLTextAreaElement>
   ) {
     const textarea = event.currentTarget;
+
     setChatInput(textarea.value);
 
     textarea.style.height = "auto";
-    textarea.style.height = `${Math.min(textarea.scrollHeight, 180)}px`;
+    textarea.style.height =
+      `${Math.min(textarea.scrollHeight, 180)}px`;
   }
 
-  async function handleSendMessage(event: FormEvent<HTMLFormElement>) {
+  async function handleSendMessage(
+    event: FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
 
     const message = chatInput.trim();
@@ -155,7 +259,10 @@ function App() {
 
     const updatedMessages: ChatMessage[] = [
       ...chatMessages,
-      { role: "user", content: message },
+      {
+        role: "user",
+        content: message,
+      },
     ];
 
     setChatMessages(updatedMessages);
@@ -168,31 +275,41 @@ function App() {
     }
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          messages: updatedMessages,
-        }),
-      });
+      const response = await fetch(
+        `${API_URL}/chat`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            messages: updatedMessages,
+          }),
+        }
+      );
 
-      const data = await response.json().catch(() => null);
+      const data =
+        await response.json().catch(() => null);
 
       if (!response.ok) {
         throw new Error(
-          data?.detail || "SYRA could not process your message."
+          data?.detail ||
+            "SYRA could not process your message."
         );
       }
 
       if (!data?.response) {
-        throw new Error("SYRA returned an empty response.");
+        throw new Error(
+          "SYRA returned an empty response."
+        );
       }
 
       setChatMessages((previousMessages) => [
         ...previousMessages,
-        { role: "assistant", content: data.response },
+        {
+          role: "assistant",
+          content: data.response,
+        },
       ]);
     } catch (err) {
       setChatError(
@@ -208,13 +325,18 @@ function App() {
   function handleChatKeyDown(
     event: KeyboardEvent<HTMLTextAreaElement>
   ) {
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (
+      event.key === "Enter" &&
+      !event.shiftKey
+    ) {
       event.preventDefault();
       event.currentTarget.form?.requestSubmit();
     }
   }
 
-  function openDocument(document: SavedDocument) {
+  function openDocument(
+    document: SavedDocument
+  ) {
     setResult(document);
     setSelectedFile(null);
     setActiveView("overview");
@@ -223,7 +345,9 @@ function App() {
 
   function deleteDocument(id: string) {
     setDocuments((previousDocuments) =>
-      previousDocuments.filter((document) => document.id !== id)
+      previousDocuments.filter(
+        (document) => document.id !== id
+      )
     );
   }
 
@@ -231,40 +355,79 @@ function App() {
     <div className="app">
       <aside className="sidebar">
         <div className="brand">
-          <img src={logo} alt="SYRA" className="brand-logo" />
+          <img
+            src={logo}
+            alt="SYRA"
+            className="brand-logo"
+          />
           <span>SYRA</span>
         </div>
 
         <div className="sidebar-section">
-          <p className="sidebar-label">WORKSPACE</p>
+          <p className="sidebar-label">
+            WORKSPACE
+          </p>
 
           <button
-            className={`nav-item ${activeView === "assistant" ? "active" : ""}`}
-            onClick={() => setActiveView("assistant")}
+            className={`nav-item ${
+              activeView === "assistant"
+                ? "active"
+                : ""
+            }`}
+            onClick={() =>
+              setActiveView("assistant")
+            }
           >
             ✧ <span>AI Assistant</span>
           </button>
 
           <button
-            className={`nav-item ${activeView === "overview" ? "active" : ""}`}
-            onClick={() => setActiveView("overview")}
+            className={`nav-item ${
+              activeView === "overview"
+                ? "active"
+                : ""
+            }`}
+            onClick={() =>
+              setActiveView("overview")
+            }
           >
             ◈ <span>Overview</span>
           </button>
 
           <button
-            className={`nav-item ${activeView === "documents" ? "active" : ""}`}
-            onClick={() => setActiveView("documents")}
+            className={`nav-item ${
+              activeView === "documents"
+                ? "active"
+                : ""
+            }`}
+            onClick={() =>
+              setActiveView("documents")
+            }
           >
             ▤ <span>My documents</span>
+          </button>
+
+          <button
+            type="button"
+            className="new-chat-button"
+            onClick={handleNewChat}
+            disabled={chatLoading}
+            title="Start a new conversation"
+          >
+            + <span>New Chat</span>
           </button>
         </div>
 
         <div className="sidebar-bottom">
           <div className="profile">
-            <div className="profile-avatar">S</div>
+            <div className="profile-avatar">
+              S
+            </div>
+
             <div>
-              <strong>Personal workspace</strong>
+              <strong>
+                Personal workspace
+              </strong>
               <small>Free plan</small>
             </div>
           </div>
@@ -302,18 +465,23 @@ function App() {
               </h1>
 
               <p className="welcome-description">
-                Upload a document and let SYRA help you
-                understand what's inside.
+                Upload a document and let SYRA
+                help you understand what's inside.
               </p>
             </section>
 
             <section className="upload-section">
               <div className="upload-card">
-                <div className="upload-icon">↑</div>
+                <div className="upload-icon">
+                  ↑
+                </div>
 
                 <h2>Upload a document</h2>
 
-                <p>Choose a PDF to get started with SYRA.</p>
+                <p>
+                  Choose a PDF to get started
+                  with SYRA.
+                </p>
 
                 <input
                   ref={fileInputRef}
@@ -325,7 +493,9 @@ function App() {
 
                 <button
                   className="upload-button"
-                  onClick={() => fileInputRef.current?.click()}
+                  onClick={() =>
+                    fileInputRef.current?.click()
+                  }
                 >
                   Select PDF <span>↗</span>
                 </button>
@@ -350,13 +520,15 @@ function App() {
 
                 {loading && (
                   <p className="processing-message">
-                    SYRA is reading and analyzing your document.
-                    Please wait...
+                    SYRA is reading and analyzing
+                    your document. Please wait...
                   </p>
                 )}
 
                 {error && (
-                  <p className="error-message">{error}</p>
+                  <p className="error-message">
+                    {error}
+                  </p>
                 )}
 
                 <span className="file-note">
@@ -374,6 +546,7 @@ function App() {
                     </p>
                     <h2>Document overview</h2>
                   </div>
+
                   <span className="success-label">
                     ✓ Analysis complete
                   </span>
@@ -383,26 +556,38 @@ function App() {
                   <div className="info-card">
                     <span>DOCUMENT TYPE</span>
                     <strong>
-                      {result.analysis.document_type}
+                      {
+                        result.analysis
+                          .document_type
+                      }
                     </strong>
                   </div>
 
                   <div className="info-card">
-                    <span>ORIGINAL LANGUAGE</span>
+                    <span>
+                      ORIGINAL LANGUAGE
+                    </span>
                     <strong>
-                      {result.analysis.original_language}
+                      {
+                        result.analysis
+                          .original_language
+                      }
                     </strong>
                   </div>
 
                   <div className="info-card">
                     <span>TOTAL PAGES</span>
-                    <strong>{result.total_pages}</strong>
+                    <strong>
+                      {result.total_pages}
+                    </strong>
                   </div>
                 </div>
 
                 <div className="file-summary">
                   <span>PROCESSED FILE</span>
-                  <strong>▤ {result.filename}</strong>
+                  <strong>
+                    ▤ {result.filename}
+                  </strong>
                 </div>
 
                 <div className="summary-grid">
@@ -411,15 +596,29 @@ function App() {
                       <span>EN</span>
                       <h3>English summary</h3>
                     </div>
-                    <p>{result.analysis.summary_en}</p>
+
+                    <p>
+                      {
+                        result.analysis
+                          .summary_en
+                      }
+                    </p>
                   </article>
 
                   <article className="summary-card">
                     <div className="summary-title">
                       <span>ES</span>
-                      <h3>Resumen en español</h3>
+                      <h3>
+                        Resumen en español
+                      </h3>
                     </div>
-                    <p>{result.analysis.summary_es}</p>
+
+                    <p>
+                      {
+                        result.analysis
+                          .summary_es
+                      }
+                    </p>
                   </article>
                 </div>
               </section>
@@ -431,9 +630,12 @@ function App() {
           <section className="results-section documents-view">
             <div className="results-heading">
               <div>
-                <p className="eyebrow">YOUR WORKSPACE</p>
+                <p className="eyebrow">
+                  YOUR WORKSPACE
+                </p>
                 <h2>My documents</h2>
               </div>
+
               <span className="success-label">
                 {documents.length}{" "}
                 {documents.length === 1
@@ -444,17 +646,26 @@ function App() {
 
             {documents.length === 0 ? (
               <div className="empty-documents">
-                <div className="upload-icon">▤</div>
+                <div className="upload-icon">
+                  ▤
+                </div>
+
                 <h3>No documents yet</h3>
+
                 <p>
-                  Your analyzed documents will appear here.
-                  Upload your first PDF to get started.
+                  Your analyzed documents will
+                  appear here. Upload your
+                  first PDF to get started.
                 </p>
+
                 <button
                   className="upload-button"
-                  onClick={() => setActiveView("overview")}
+                  onClick={() =>
+                    setActiveView("overview")
+                  }
                 >
-                  Upload a document <span>↗</span>
+                  Upload a document{" "}
+                  <span>↗</span>
                 </button>
               </div>
             ) : (
@@ -464,14 +675,23 @@ function App() {
                     className="document-row"
                     key={document.id}
                   >
-                    <div className="document-icon">PDF</div>
+                    <div className="document-icon">
+                      PDF
+                    </div>
 
                     <div className="document-details">
-                      <strong>{document.filename}</strong>
+                      <strong>
+                        {document.filename}
+                      </strong>
+
                       <span>
-                        {document.analysis.document_type} ·{" "}
-                        {document.total_pages} pages
+                        {
+                          document.analysis
+                            .document_type
+                        }{" "}
+                        · {document.total_pages} pages
                       </span>
+
                       <small>
                         {new Date(
                           document.analyzedAt
@@ -481,7 +701,9 @@ function App() {
 
                     <button
                       className="view-document-button"
-                      onClick={() => openDocument(document)}
+                      onClick={() =>
+                        openDocument(document)
+                      }
                     >
                       View
                     </button>
@@ -506,8 +728,12 @@ function App() {
         {activeView === "assistant" && (
           <section className="assistant-view">
             <div className="assistant-heading">
-              <p className="eyebrow">YOUR AI WORKSPACE</p>
+              <p className="eyebrow">
+                YOUR AI WORKSPACE
+              </p>
+
               <h1>SYRA AI Assistant</h1>
+
               <p>{INITIAL_GREETING}</p>
             </div>
 
@@ -516,33 +742,37 @@ function App() {
                 className="chat-messages"
                 ref={chatMessagesRef}
               >
-                {chatMessages.map((message, index) => (
-                  <div
-                    className={`chat-message ${
-                      message.role === "user"
-                        ? "user-message"
-                        : "assistant-message"
-                    }`}
-                    key={index}
-                  >
-                    <div className="message-content">
-                      {message.role === "user" ? (
-                        <>
-                          <span>You</span>
-                          <p>{message.content}</p>
-                        </>
-                      ) : (
-                        <div className="markdown-content">
-                          <ReactMarkdown
-                            remarkPlugins={[remarkGfm]}
-                          >
-                            {message.content}
-                          </ReactMarkdown>
-                        </div>
-                      )}
+                {chatMessages.map(
+                  (message, index) => (
+                    <div
+                      className={`chat-message ${
+                        message.role === "user"
+                          ? "user-message"
+                          : "assistant-message"
+                      }`}
+                      key={index}
+                    >
+                      <div className="message-content">
+                        {message.role === "user" ? (
+                          <>
+                            <span>You</span>
+                            <p>{message.content}</p>
+                          </>
+                        ) : (
+                          <div className="markdown-content">
+                            <ReactMarkdown
+                              remarkPlugins={[
+                                remarkGfm,
+                              ]}
+                            >
+                              {message.content}
+                            </ReactMarkdown>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  )
+                )}
 
                 {chatLoading && (
                   <div className="chat-message assistant-message">
@@ -579,7 +809,8 @@ function App() {
                   type="submit"
                   className="chat-send-button"
                   disabled={
-                    chatLoading || !chatInput.trim()
+                    chatLoading ||
+                    !chatInput.trim()
                   }
                   aria-label="Send message"
                 >
@@ -588,9 +819,10 @@ function App() {
               </form>
 
               <p className="chat-disclaimer">
-                SYRA can make mistakes. Verify important
-                information. Press Enter to send · Shift +
-                Enter for a new line.
+                SYRA can make mistakes. Verify
+                important information. Press
+                Enter to send · Shift + Enter
+                for a new line.
               </p>
             </div>
           </section>
@@ -598,7 +830,9 @@ function App() {
 
         <footer className="footer">
           <span>SYRA DOCUMENTS</span>
-          <span>INTELLIGENCE, SIMPLIFIED.</span>
+          <span>
+            INTELLIGENCE, SIMPLIFIED.
+          </span>
         </footer>
       </main>
     </div>
