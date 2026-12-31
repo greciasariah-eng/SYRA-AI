@@ -1,134 +1,179 @@
 SYRA Documents
 
-A full-stack AI application designed to help people understand and interact with their documents.
+AI-Powered Document Understanding & Conversational Assistant
+
+A full-stack application designed to help users extract, understand, and interact with information from PDF documents using artificial intelligence.
 
 About the Project
 
-I designed and built SYRA Documents to explore how artificial intelligence can make working with documents easier and more accessible.
+SYRA Documents is a full-stack application I designed and developed to make document analysis easier and more accessible.
 
-The application allows users to upload PDF files, extract their text, generate summaries in English and Spanish, and ask questions about the information contained in their documents.
+The application allows users to upload PDF files, extract text, generate bilingual summaries, and interact with an AI assistant that answers questions based on the content of uploaded documents.
 
-I wanted to build more than a basic chatbot. My goal was to create a workspace where document processing and conversational AI work together in one application.
+The main goal of this project was to combine document processing, backend development, and AI integration into one functional application.
 
-What I Built
+Key Features
 
-The project focuses on three main areas:
+1. Intelligent PDF Processing
 
-1. PDF Document Processing
+PDF document uploads and text extraction using PyMuPDF.
 
-I implemented a document upload system that accepts PDF files and extracts their text using PyMuPDF. The extracted content is then used for document analysis, including identifying the document type, detecting its original language, and generating summaries.
+Automatic document type identification.
 
-2. AI-Powered Document Assistant
+Original language identification.
 
-I integrated an AI assistant that can answer general questions and use the content of an uploaded document as context.
+AI-generated document summaries.
 
-When a user asks a question about a document, the frontend sends the conversation and extracted document text to the backend. The backend passes this information to the AI model and returns the generated response.
+2. Conversational AI Assistant
 
-3. Bilingual Document Summaries
+Ask questions about uploaded PDF documents.
 
-I designed the analysis workflow to provide summaries in both English and Spanish, making document information easier to understand across languages.
+Use extracted document text as conversational context.
 
-Technologies I Used
+Generate responses using Google Gemma 4.
 
-I chose different technologies for specific parts of the application.
+Support natural language conversations in English and Spanish.
+
+3. Bilingual Document Analysis
+
+Generate summaries in English and Spanish.
+
+Identify the original document language.
+
+Make document information easier to understand across languages.
+
+4. Document Workspace
+
+View previously analyzed documents.
+
+Access document analysis results.
+
+Navigate between document analysis and AI conversations.
+
+Technologies & Tools
+
+The application was developed using the following technologies:
 
 Technology
 
-How I used it
+Purpose
 
 React
 
-Built the user interface and application components.
+Building the user interface and reusable components.
 
 TypeScript
 
-Added type safety and structured the frontend code.
+Adding type safety and structuring frontend logic.
 
 Vite
 
-Configured and built the frontend application.
+Frontend development and production builds.
 
 Python
 
-Implemented the backend logic.
+Backend application logic.
 
 FastAPI
 
-Created the API endpoints and handled communication between the frontend and backend.
+Creating API endpoints and handling requests.
 
 PyMuPDF
 
-Extracted text from uploaded PDF documents.
+Extracting text from PDF documents.
 
 Cloudflare Workers AI
 
-Connected the application to an AI inference service.
+Providing access to AI inference.
 
 Google Gemma 4
 
-Powered the conversational AI functionality.
+Powering conversational AI responses.
 
-Git and GitHub
+Git & GitHub
 
-Managed source control and project development.
+Version control and source code management.
 
-How the Application Works
+Application Architecture
 
-The application follows a frontend and backend architecture.
+SYRA Documents follows a frontend-backend architecture, with an external AI service integrated into the backend.
 
-Frontend — React and TypeScript
+Frontend — React & TypeScript
 
-The frontend provides the workspace where users upload documents, view analysis results, manage their documents, and interact with the AI assistant.
+Handles the user interface, document uploads, document views, and conversations with the AI assistant.
 
-Backend — Python and FastAPI
+Backend — Python & FastAPI
 
-The backend handles PDF uploads, text extraction, document analysis requests, and AI conversations. It also connects the frontend to the external AI service.
+Processes uploaded files, extracts PDF content, manages API requests, and prepares conversations for the AI service.
 
 AI Integration — Cloudflare Workers AI
 
-The backend sends the conversation and relevant document context to Google Gemma 4 through Cloudflare Workers AI. The generated response is then returned to the frontend.
+Connects the backend to Google Gemma 4, allowing the application to generate responses using document context and conversation history.
 
-Application Flow
+Application Workflow
 
-User
- |
- v
-React + TypeScript
- |
- v
-FastAPI Backend
- |
- +---- PDF Upload
- |        |
- |        v
- |      PyMuPDF
- |        |
- |        v
- |   Extracted Text
- |
- +---- AI Assistant
-          |
-          v
-   Cloudflare Workers AI
-          |
-          v
-      Google Gemma 4
-          |
-          v
-    Generated Response
+             USER
+               |
+               v
+      REACT + TYPESCRIPT
+               |
+               v
+         FASTAPI BACKEND
+               |
+        +------+------+
+        |             |
+        v             v
+   PDF PROCESSING   AI ASSISTANT
+        |             |
+        v             v
+     PyMuPDF    Cloudflare Workers AI
+        |             |
+        v             v
+  Extracted Text   Google Gemma 4
+        |             |
+        +------+------+
+               |
+               v
+        GENERATED RESPONSE
+
+How It Works
+
+PDF Document Processing
+
+The user uploads a PDF document through the frontend.
+
+FastAPI receives and validates the uploaded file.
+
+PyMuPDF extracts the document text.
+
+The backend processes the extracted content.
+
+SYRA generates document information and bilingual summaries.
+
+Document-Based AI Conversations
+
+The user opens an analyzed document.
+
+The frontend sends the extracted text along with the conversation.
+
+FastAPI prepares the document context and user messages.
+
+Cloudflare Workers AI processes the request using Google Gemma 4.
+
+The generated answer is returned and displayed in the chat interface.
 
 Running the Project Locally
 
-Clone the repository:
+1. Clone the Repository
 
 git clone https://github.com/greciasariah-eng/SYRA-AI.git
 cd SYRA-AI
 
-Set up the backend:
+2. Set Up the Backend
 
 python -m venv .venv
 
-Activate the environment on Windows:
+Activate the virtual environment on Windows:
 
 .venv\Scripts\Activate.ps1
 
@@ -140,35 +185,53 @@ Start the backend:
 
 python -m uvicorn backend.main:app --reload
 
-In a separate terminal, install and start the frontend:
+3. Set Up the Frontend
+
+Open a second terminal:
 
 npm install
 npm run dev
 
-The application uses a Cloudflare Workers AI integration, which requires the appropriate credentials and configuration.
+Local Development URLs:
+
+Frontend: http://localhost:5173
+
+Backend: http://127.0.0.1:8000
+
+API Documentation: http://127.0.0.1:8000/docs
+
+Note: The AI integration requires the appropriate Cloudflare Workers AI credentials and configuration.
 
 What I Learned
 
-Through this project, I worked with:
+Developing SYRA Documents gave me practical experience with:
 
-Building a full-stack application with React, TypeScript, and Python.
+Full-Stack Development: Connecting a React and TypeScript frontend to a Python backend.
 
-Designing API endpoints with FastAPI.
+API Development: Creating and managing REST API endpoints with FastAPI.
 
-Processing uploaded PDF documents and extracting text.
+Document Processing: Handling PDF uploads and extracting document content.
 
-Connecting frontend components to backend services.
+AI Integration: Connecting an application to a large language model.
 
-Integrating a large language model into an application.
+Context-Based AI: Passing extracted document information to an AI assistant.
 
-Passing document context to an AI assistant.
+Version Control: Managing project changes and deployments using Git and GitHub.
 
-Managing source code with Git and GitHub.
+Future Improvements
 
-Building and deploying frontend and backend services.
+User authentication and account management.
 
-Future Development
+Persistent document storage.
 
-Some areas I would like to explore next include persistent document storage, user authentication, support for additional file formats, improved document retrieval, and expanded automated testing.
+Support for additional document formats.
 
-Developed by Grecia Sariah
+Improved document search and retrieval.
+
+Expanded automated testing.
+
+Enhanced conversation management.
+
+Developer
+
+Grecia Sariah
