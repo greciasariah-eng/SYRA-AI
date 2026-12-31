@@ -7,6 +7,7 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+
   --silver: #c5c8ce;
   --muted: #858891;
   --border: rgba(255, 255, 255, 0.09);
@@ -31,11 +32,17 @@ button {
   display: flex;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 75% 15%, rgba(150, 155, 170, 0.055), transparent 38%),
+    radial-gradient(
+      ellipse at 75% 15%,
+      rgba(150, 155, 170, 0.055),
+      transparent 38%
+    ),
     #090a0c;
 }
 
-/* SIDEBAR */
+/* =========================================
+   SIDEBAR
+   ========================================= */
 
 .sidebar {
   width: 250px;
@@ -108,7 +115,7 @@ button {
   opacity: 0.45;
 }
 
-/* NEW CHAT BUTTON */
+/* NEW CHAT */
 
 .new-chat-button {
   display: flex;
@@ -181,7 +188,9 @@ button {
   font-size: 10px;
 }
 
-/* MAIN LAYOUT */
+/* =========================================
+   MAIN LAYOUT
+   ========================================= */
 
 .main-content {
   position: relative;
@@ -234,7 +243,9 @@ button {
   letter-spacing: 3px;
 }
 
-/* OVERVIEW */
+/* =========================================
+   OVERVIEW
+   ========================================= */
 
 .welcome {
   max-width: 650px;
@@ -263,7 +274,9 @@ button {
   line-height: 1.8;
 }
 
-/* PDF UPLOAD */
+/* =========================================
+   PDF UPLOAD
+   ========================================= */
 
 .upload-section {
   width: 100%;
@@ -280,9 +293,15 @@ button {
   padding: 35px 20px;
   border: 1px solid rgba(190, 195, 205, 0.19);
   border-radius: 13px;
-  background: linear-gradient(145deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008));
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.008)
+  );
   box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .upload-card:hover {
@@ -365,7 +384,9 @@ button {
   font-size: 10px;
 }
 
-/* DOCUMENT ANALYSIS */
+/* =========================================
+   DOCUMENT ANALYSIS
+   ========================================= */
 
 .results-section {
   width: 100%;
@@ -379,6 +400,7 @@ button {
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -431,7 +453,11 @@ button {
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: linear-gradient(145deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008));
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.008)
+  );
 }
 
 .info-card span,
@@ -458,7 +484,7 @@ button {
   padding: 18px 20px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: rgba(255,255,255,0.018);
+  background: rgba(255, 255, 255, 0.018);
 }
 
 .file-summary strong {
@@ -479,9 +505,15 @@ button {
   padding: 25px;
   border: 1px solid rgba(190, 195, 205, 0.16);
   border-radius: 12px;
-  background: linear-gradient(145deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
-  box-shadow: 0 15px 45px rgba(0,0,0,0.14);
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.012)
+  );
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.14);
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .summary-card:hover {
@@ -527,7 +559,9 @@ button {
   text-align: left;
 }
 
-/* MY DOCUMENTS */
+/* =========================================
+   MY DOCUMENTS
+   ========================================= */
 
 .documents-view {
   margin-top: 75px;
@@ -573,7 +607,11 @@ button {
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 11px;
-  background: linear-gradient(145deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008));
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.008)
+  );
   transition: border-color 0.2s ease;
 }
 
@@ -648,7 +686,9 @@ button {
   background: rgba(185, 107, 107, 0.08);
 }
 
-/* SYRA AI ASSISTANT */
+/* =========================================
+   SYRA AI ASSISTANT
+   ========================================= */
 
 .assistant-view {
   display: flex;
@@ -693,7 +733,9 @@ button {
   line-height: 1.8;
 }
 
-/* CHAT PANEL */
+/* =========================================
+   CHAT PANEL
+   ========================================= */
 
 .chat-panel {
   display: flex;
@@ -722,6 +764,8 @@ button {
   overscroll-behavior: contain;
 }
 
+/* MESSAGE CONTAINER */
+
 .chat-message {
   display: flex;
   align-items: flex-start;
@@ -731,19 +775,27 @@ button {
   animation: appear 0.25s ease;
 }
 
+/* SYRA MESSAGES — LEFT */
+
 .assistant-message {
   align-self: flex-start;
+  margin-right: auto;
   text-align: left;
 }
+
+/* USER MESSAGES — RIGHT */
 
 .user-message {
   align-self: flex-end;
+  margin-left: auto;
   text-align: left;
 }
 
+/* CLEAN MESSAGES — NO BUBBLES */
+
 .message-content {
+  width: auto;
   min-width: 0;
-  width: 100%;
   padding: 0;
   border: none;
   border-radius: 0;
@@ -756,6 +808,7 @@ button {
 }
 
 .user-message .message-content {
+  width: auto;
   padding: 0;
   border: none;
   border-radius: 0;
@@ -763,9 +816,13 @@ button {
   box-shadow: none;
 }
 
+/* HIDE MESSAGE ROLE LABELS */
+
 .message-content > span {
   display: none;
 }
+
+/* USER TEXT — INDEPENDENT STYLE */
 
 .message-content p {
   margin: 0;
@@ -777,7 +834,12 @@ button {
 }
 
 .user-message .message-content p {
+  margin: 0;
   color: #eeeeef;
+  font-size: 14px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .typing-indicator {
@@ -785,7 +847,9 @@ button {
   font-style: italic;
 }
 
-/* MESSAGE INPUT */
+/* =========================================
+   MESSAGE INPUT
+   ========================================= */
 
 .chat-form {
   display: flex;
@@ -797,7 +861,9 @@ button {
   border: 1px solid rgba(190, 195, 205, 0.23);
   border-radius: 11px;
   background: rgba(255, 255, 255, 0.025);
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
 }
 
 .chat-form:focus-within {
@@ -857,128 +923,199 @@ button {
   font-size: 12px;
 }
 
-/* MARKDOWN - UNIFORM TEXT SIZE */
+/* =========================================
+   SYRA MARKDOWN
+   UNIFORM 13PX ON ALL DEVICES
+   ========================================= */
 
-.markdown-content {
-  font-size: 14px;
-  line-height: 1.85;
+.assistant-message .markdown-content {
+  --chat-font-size: 13px;
+  --chat-line-height: 1.75;
+
+  color: #c5c7ce;
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--chat-font-size);
+  line-height: var(--chat-line-height);
   overflow-wrap: anywhere;
 }
 
-.markdown-content p {
+/* Every text element inside AI responses */
+
+.assistant-message .markdown-content :is(
+  p,
+  span,
+  div,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  strong,
+  b,
+  em,
+  i,
+  a,
+  ul,
+  ol,
+  li,
+  blockquote,
+  code,
+  pre,
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td,
+  sup,
+  sub,
+  del,
+  ins,
+  label
+) {
+  font-size: var(--chat-font-size) !important;
+  line-height: var(--chat-line-height);
+}
+
+/* Paragraphs */
+
+.assistant-message .markdown-content p {
   margin: 0 0 14px;
-  font-size: inherit;
   white-space: normal;
 }
 
-.markdown-content p:last-child {
+.assistant-message .markdown-content p:last-child {
   margin-bottom: 0;
 }
 
-.markdown-content h1,
-.markdown-content h2,
-.markdown-content h3,
-.markdown-content h4,
-.markdown-content h5,
-.markdown-content h6 {
-  color: #f2f2f2;
-  font-size: inherit;
-  font-weight: 700;
-  line-height: 1.85;
+/* Headings — same size, slightly heavier */
+
+.assistant-message .markdown-content :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6
+) {
   margin: 18px 0 8px;
+  color: #f2f2f2;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: normal;
 }
 
-.markdown-content h1:first-child,
-.markdown-content h2:first-child,
-.markdown-content h3:first-child,
-.markdown-content h4:first-child,
-.markdown-content h5:first-child,
-.markdown-content h6:first-child {
+.assistant-message .markdown-content :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6
+):first-child {
   margin-top: 0;
 }
 
-.markdown-content strong,
-.markdown-content b {
+/* Bold — 13px, no enlargement */
+
+.assistant-message .markdown-content :is(strong, b) {
   color: #e5e5e5;
-  font-size: inherit;
-  font-weight: 700;
+  font-weight: 600;
 }
 
-.markdown-content ul,
-.markdown-content ol {
-  padding-left: 24px;
+/* Lists and numbering */
+
+.assistant-message .markdown-content :is(ul, ol) {
   margin: 10px 0 16px;
+  padding-left: 24px;
 }
 
-.markdown-content li {
+.assistant-message .markdown-content li {
   margin-bottom: 8px;
-  font-size: inherit;
 }
 
-.markdown-content li::marker {
+.assistant-message .markdown-content li::marker {
   color: #a0a0a0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
 }
 
-.markdown-content code {
-  background: #252525;
-  color: #dedede;
+/* Inline code */
+
+.assistant-message .markdown-content code {
   padding: 2px 6px;
   border-radius: 5px;
-  font-size: 14px;
+  background: #252525;
+  color: #dedede;
 }
 
-.markdown-content pre {
-  background: #171717;
-  border: 1px solid #333;
-  border-radius: 10px;
+/* Code blocks */
+
+.assistant-message .markdown-content pre {
+  margin: 12px 0 18px;
   padding: 14px;
   overflow-x: auto;
-  margin: 12px 0 18px;
+  border: 1px solid #333333;
+  border-radius: 10px;
+  background: #171717;
 }
 
-.markdown-content pre code {
-  background: transparent;
+.assistant-message .markdown-content pre code {
   padding: 0;
+  background: transparent;
 }
 
-.markdown-content blockquote {
-  border-left: 3px solid #777;
-  padding-left: 14px;
+/* Blockquotes */
+
+.assistant-message .markdown-content blockquote {
   margin: 14px 0;
+  padding-left: 14px;
+  border-left: 3px solid #777777;
   color: #b0b0b0;
 }
 
-.markdown-content a {
+/* Links */
+
+.assistant-message .markdown-content a {
   color: #c0c0c0;
   text-decoration: underline;
 }
 
-.markdown-content table {
-  border-collapse: collapse;
-  margin: 14px 0;
+/* Tables */
+
+.assistant-message .markdown-content table {
   display: block;
+  margin: 14px 0;
   overflow-x: auto;
+  border-collapse: collapse;
 }
 
-.markdown-content th,
-.markdown-content td {
-  border: 1px solid #333;
+.assistant-message .markdown-content th,
+.assistant-message .markdown-content td {
   padding: 8px 12px;
+  border: 1px solid #333333;
   text-align: left;
 }
 
-.markdown-content th {
+.assistant-message .markdown-content th {
   background: #252525;
   color: #f2f2f2;
+  font-weight: 600;
 }
 
-.markdown-content hr {
-  border: 0;
-  border-top: 1px solid #333;
+/* Horizontal line */
+
+.assistant-message .markdown-content hr {
   margin: 20px 0;
+  border: 0;
+  border-top: 1px solid #333333;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+   ========================================= */
 
 .footer {
   display: flex;
@@ -993,7 +1130,9 @@ button {
   letter-spacing: 1.8px;
 }
 
-/* TABLET */
+/* =========================================
+   TABLET
+   ========================================= */
 
 @media (max-width: 900px) {
   .main-content {
@@ -1005,7 +1144,9 @@ button {
   }
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE
+   ========================================= */
 
 @media (max-width: 700px) {
   html,
@@ -1021,9 +1162,15 @@ button {
     min-height: 100dvh;
     flex-direction: column;
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(180,185,200,0.055), transparent 38%),
+      radial-gradient(
+        ellipse at 50% 0%,
+        rgba(180, 185, 200, 0.055),
+        transparent 38%
+      ),
       #090a0c;
   }
+
+  /* SIDEBAR */
 
   .sidebar {
     width: 100%;
@@ -1031,8 +1178,8 @@ button {
     padding: 17px 18px 12px;
     flex-direction: column;
     border-right: none;
-    border-bottom: 1px solid rgba(255,255,255,0.10);
-    background: rgba(9,10,12,0.98);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgba(9, 10, 12, 0.98);
   }
 
   .brand {
@@ -1051,7 +1198,7 @@ button {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    box-shadow: 0 0 22px rgba(200,205,215,0.17);
+    box-shadow: 0 0 22px rgba(200, 205, 215, 0.17);
   }
 
   .sidebar-section {
@@ -1087,16 +1234,16 @@ button {
 
   .nav-item.active {
     color: #f0f1f3;
-    border-color: rgba(210,215,225,0.35);
+    border-color: rgba(210, 215, 225, 0.35);
     background: linear-gradient(
       120deg,
-      rgba(190,195,205,0.13),
-      rgba(255,255,255,0.025)
+      rgba(190, 195, 205, 0.13),
+      rgba(255, 255, 255, 0.025)
     );
-    box-shadow: 0 0 15px rgba(190,195,205,0.07);
+    box-shadow: 0 0 15px rgba(190, 195, 205, 0.07);
   }
 
-  /* New Chat — plain text, no circle or border */
+  /* NEW CHAT */
 
   .new-chat-button {
     display: flex;
@@ -1138,7 +1285,7 @@ button {
     display: none;
   }
 
-  /* Main */
+  /* MAIN */
 
   .main-content {
     width: 100%;
@@ -1157,7 +1304,7 @@ button {
     font-size: 10px;
   }
 
-  /* Assistant */
+  /* ASSISTANT */
 
   .assistant-view {
     width: 100%;
@@ -1192,7 +1339,7 @@ button {
     line-height: 1.8;
   }
 
-  /* Chat */
+  /* MOBILE CHAT */
 
   .chat-panel {
     min-height: 0;
@@ -1217,72 +1364,69 @@ button {
     max-width: 94%;
   }
 
+  /* SYRA LEFT */
+
   .assistant-message {
     align-self: flex-start;
+    margin-right: auto;
   }
+
+  /* USER RIGHT */
 
   .user-message {
     align-self: flex-end;
+    margin-left: auto;
   }
 
   .message-content,
   .assistant-message .message-content,
   .user-message .message-content {
-    width: 100%;
+    width: auto;
     max-width: 760px;
-    padding: 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .message-content > span {
-    display: none !important;
+    display: none;
   }
 
-  .message-content p {
-    margin: 0;
-    color: #c5c7ce;
-    font-size: 14px;
-    line-height: 1.85;
-  }
+  /* USER TEXT */
 
   .user-message .message-content p {
+    margin: 0;
     color: #eeeeef;
-  }
-
-  .markdown-content {
-    color: #d4d6dc;
     font-size: 14px;
     line-height: 1.85;
   }
 
-  .markdown-content h1,
-  .markdown-content h2,
-  .markdown-content h3,
-  .markdown-content h4,
-  .markdown-content h5,
-  .markdown-content h6 {
-    font-size: inherit;
+  /* SYRA TEXT — 13PX */
+
+  .assistant-message .markdown-content {
+    color: #d4d6dc;
+    font-size: 13px;
+    line-height: 1.75;
   }
 
-  /* Input */
+  /* INPUT */
 
   .chat-form {
     display: flex;
     align-items: flex-end;
     gap: 10px;
     padding: 11px 13px;
-    border: 1px solid rgba(195,200,210,0.48);
+    border: 1px solid rgba(195, 200, 210, 0.48);
     border-radius: 40px;
-    background: rgba(255,255,255,0.025);
-    box-shadow: 0 0 20px rgba(190,195,205,0.035);
+    background: rgba(255, 255, 255, 0.025);
+    box-shadow: 0 0 20px rgba(190, 195, 205, 0.035);
   }
 
   .chat-form:focus-within {
-    border-color: rgba(220,225,235,0.8);
-    background: rgba(255,255,255,0.04);
+    border-color: rgba(220, 225, 235, 0.8);
+    background: rgba(255, 255, 255, 0.04);
   }
 
   .chat-form textarea {
@@ -1299,7 +1443,7 @@ button {
     font-size: 22px;
   }
 
-  /* Documents */
+  /* DOCUMENTS */
 
   .documents-view {
     margin-top: 35px;
@@ -1337,7 +1481,7 @@ button {
     flex-direction: column;
   }
 
-  /* Footer */
+  /* FOOTER */
 
   .footer {
     flex-wrap: wrap;
@@ -1349,7 +1493,9 @@ button {
   }
 }
 
-/* EXTRA SMALL PHONES */
+/* =========================================
+   EXTRA SMALL PHONES
+   ========================================= */
 
 @media (max-width: 380px) {
   .sidebar {
@@ -1385,114 +1531,4 @@ button {
   .chat-message {
     max-width: 97%;
   }
-}
-
-/* FINAL DESKTOP FIX: ALL CHAT TEXT MUST HAVE THE SAME SIZE */
-
-@media (min-width: 701px) {
-  .chat-messages .markdown-content,
-  .chat-messages .markdown-content * {
-    font-size: 14px !important;
-    line-height: 1.85 !important;
-  }
-
-  .chat-messages .markdown-content h1,
-  .chat-messages .markdown-content h2,
-  .chat-messages .markdown-content h3,
-  .chat-messages .markdown-content h4,
-  .chat-messages .markdown-content h5,
-  .chat-messages .markdown-content h6,
-  .chat-messages .markdown-content .markdown-heading {
-    font-size: 14px !important;
-    font-weight: 700 !important;
-  }
-
-  .chat-messages .markdown-content strong,
-  .chat-messages .markdown-content b {
-    font-weight: 700 !important;
-  }
-}
-
-/* SYRA — ONE UNIFORM TEXT SIZE */
-
-.markdown-content {
-  font-size: 13px !important;
-  line-height: 1.75 !important;
-}
-
-.markdown-content * {
-  font-size: 13px !important;
-  line-height: 1.75 !important;
-}
-
-.markdown-content *::before,
-.markdown-content *::after,
-.markdown-content li::marker {
-  font-size: 13px !important;
-}
-
-.markdown-content strong,
-.markdown-content b,
-.markdown-content h1,
-.markdown-content h2,
-.markdown-content h3,
-.markdown-content h4,
-.markdown-content h5,
-.markdown-content h6 {
-  font-weight: 700 !important;
-}
-
-/* =========================================
-   SYRA DOCUMENTS — FINAL CHAT TYPOGRAPHY
-   EXACTLY 13PX FOR EVERYTHING
-   ========================================= */
-
-.chat-messages .message-content .markdown-content,
-.chat-messages .message-content .markdown-content *,
-.chat-messages .message-content .markdown-content *::before,
-.chat-messages .message-content .markdown-content *::after {
-  font-size: 13px !important;
-  line-height: 1.75 !important;
-}
-
-/* Headings: same size */
-.chat-messages .message-content .markdown-content h1,
-.chat-messages .message-content .markdown-content h2,
-.chat-messages .message-content .markdown-content h3,
-.chat-messages .message-content .markdown-content h4,
-.chat-messages .message-content .markdown-content h5,
-.chat-messages .message-content .markdown-content h6 {
-  font-size: 13px !important;
-  font-weight: 600 !important;
-}
-
-/* Bold: same size, slightly stronger weight */
-.chat-messages .message-content .markdown-content strong,
-.chat-messages .message-content .markdown-content b {
-  font-size: 13px !important;
-  font-weight: 600 !important;
-}
-
-/* Lists, numbers and bullet points */
-.chat-messages .message-content .markdown-content ol,
-.chat-messages .message-content .markdown-content ul,
-.chat-messages .message-content .markdown-content li,
-.chat-messages .message-content .markdown-content li::marker {
-  font-size: 13px !important;
-}
-
-/* Paragraphs, questions and inline text */
-.chat-messages .message-content .markdown-content p,
-.chat-messages .message-content .markdown-content span,
-.chat-messages .message-content .markdown-content em,
-.chat-messages .message-content .markdown-content a,
-.chat-messages .message-content .markdown-content code {
-  font-size: 13px !important;
-}
-
-/* Tables */
-.chat-messages .message-content .markdown-content table,
-.chat-messages .message-content .markdown-content th,
-.chat-messages .message-content .markdown-content td {
-  font-size: 13px !important;
 }
