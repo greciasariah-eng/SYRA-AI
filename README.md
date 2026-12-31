@@ -1,82 +1,127 @@
-<div align="center">
+SYRA Documents
 
-# SYRA AI
+An AI-powered workspace for document understanding and conversational AI.
 
-**Intelligent document understanding meets conversational AI.**
+SYRA Documents is a full-stack application that helps users extract, understand, and interact with information from PDF documents using artificial intelligence.
 
-A full-stack AI workspace built with React, TypeScript, Python and FastAPI.
+Built with React, TypeScript, Python, and FastAPI, the application combines document processing, bilingual AI-generated summaries, and a conversational assistant in one workspace.
 
-</div>
+Overview
 
----
+The goal of SYRA Documents is to make information easier to access and understand.
 
-## Overview
+Users can upload PDF files, receive AI-generated summaries, and ask questions about the contents of their documents through an integrated AI assistant.
 
-SYRA AI is a full-stack application designed to make information more accessible through artificial intelligence.
+Key Features
 
-It combines PDF document processing, bilingual summaries and a conversational AI assistant in a single workspace. The project explores how modern AI can simplify the way users interact with information.
+Document Intelligence
 
-## Key Features
+PDF upload and text extraction using PyMuPDF.
 
-**Document intelligence**
+AI-powered document analysis.
 
-- PDF upload and text extraction.
-- AI-generated document summaries.
-- Automatic document type identification.
-- Original language identification.
-- English and Spanish summaries.
+Automatic document type identification.
 
-**Conversational AI**
+Original language identification.
 
-- Interactive AI assistant.
-- Natural language conversations.
-- General-purpose questions and explanations.
+Summaries in English and Spanish.
 
-**Document workspace**
+Conversational AI
 
-- Dedicated document library interface.
-- Access to analyzed document information.
-- Integrated navigation between documents and AI conversations.
+Integrated AI assistant.
 
-## How It Works
+Natural language conversations.
 
-### Document analysis
+Questions and answers based on uploaded PDF content.
 
-1. The user uploads a PDF document.
-2. The backend extracts its text using PyMuPDF.
-3. The AI analyzes the extracted content.
-4. SYRA returns the document type, original language and summaries in English and Spanish.
+General-purpose questions and explanations.
 
-### AI Assistant
+AI responses powered by Google Gemma 4 through Cloudflare Workers AI.
 
-1. The user enters a question.
-2. The React frontend sends the message to the FastAPI backend.
-3. The backend processes the conversation through the AI integration.
-4. The response is displayed in the assistant interface.
+Document Workspace
 
-## Technology Stack
+Document library interface.
 
-| Layer | Technologies |
-|---|---|
-| Frontend | React, TypeScript, Vite, CSS |
-| Backend | Python, FastAPI, Uvicorn |
-| Document processing | PyMuPDF |
-| Development | Git, GitHub, npm, ESLint |
+Access to previously analyzed documents.
 
-## Architecture
+Integrated navigation between document analysis and AI conversations.
 
-```text
-             React + TypeScript
-                    |
-               FastAPI Backend
-                /           \
-         PDF Processing    AI Integration
-             PyMuPDF       Analysis & Chat
-```
+How It Works
 
-## Project Structure
+PDF Processing
 
-```text
+The user uploads a PDF document.
+
+The FastAPI backend receives the file.
+
+PyMuPDF extracts the document text.
+
+The AI analyzes the extracted content.
+
+SYRA returns document information and bilingual summaries.
+
+Conversational Document Understanding
+
+The user selects or analyzes a PDF.
+
+The frontend provides the extracted document text to the backend.
+
+The backend combines the document context with the conversation.
+
+Cloudflare Workers AI processes the request using Google Gemma 4.
+
+The assistant returns an answer based on the available document content.
+
+Technology Stack
+
+Layer
+
+Technologies
+
+Frontend
+
+React, TypeScript, Vite, CSS
+
+Backend
+
+Python, FastAPI, Uvicorn
+
+PDF Processing
+
+PyMuPDF
+
+AI Integration
+
+Cloudflare Workers AI, Google Gemma 4
+
+Version Control
+
+Git, GitHub
+
+Development Tools
+
+npm, ESLint
+
+Architecture
+
+                 React + TypeScript
+                         |
+                    FastAPI API
+                         |
+             +-----------+-----------+
+             |                       |
+        PDF Processing          AI Integration
+             |                       |
+           PyMuPDF              Cloudflare Workers AI
+             |                       |
+       Extracted Text             Google Gemma 4
+             |                       |
+             +-----------+-----------+
+                         |
+                  AI Responses
+
+Project Structure
+
 SYRA-AI/
 ├── backend/
 │   ├── main.py
@@ -91,66 +136,95 @@ SYRA-AI/
 ├── package.json
 ├── README.md
 └── vite.config.ts
-```
 
-## Run Locally
+Run Locally
 
 Clone the repository:
 
-```bash
 git clone https://github.com/greciasariah-eng/SYRA-AI.git
 cd SYRA-AI
-```
 
 Set up the backend:
 
-```bash
 python -m venv .venv
-.venv\Scripts\activate
+
+Activate the environment on Windows:
+
+.venv\Scripts\Activate.ps1
+
+Install backend dependencies:
+
 pip install -r backend/requirements.txt
+
+Start the backend:
+
 python -m uvicorn backend.main:app --reload
-```
 
-In a separate terminal, start the frontend:
+In a separate terminal, install frontend dependencies and start the development server:
 
-```bash
 npm install
 npm run dev
-```
 
-- Frontend: `http://localhost:5173`
-- Backend: `http://127.0.0.1:8000`
-- API documentation: `http://127.0.0.1:8000/docs`
+Local development addresses:
 
-The AI features may require additional environment configuration.
+Frontend: http://localhost:5173
 
-## API Endpoints
+Backend: http://127.0.0.1:8000
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | API information |
-| GET | `/health` | Health check |
-| POST | `/upload-pdf` | PDF processing and analysis |
-| POST | `/chat` | AI conversations |
+API documentation: http://127.0.0.1:8000/docs
 
-## Future Improvements
+The AI integration requires the appropriate Cloudflare Workers AI configuration and credentials.
 
-- Persistent document storage.
-- User authentication.
-- AI conversations about uploaded documents.
-- Support for additional file formats.
-- Advanced document search.
-- Conversation history.
-- Automated testing and deployment.
+API Endpoints
 
-## Project Status
+Method
 
-SYRA AI is under active development. The project focuses on building a practical, integrated AI workspace while exploring full-stack software engineering and intelligent document processing.
+Endpoint
 
----
+Purpose
 
-<div align="center">
+GET
 
-Built by [Grecia Sariah](https://github.com/greciasariah-eng)
+/
 
-</div>
+Application information
+
+GET
+
+/health
+
+Health check
+
+POST
+
+/upload-pdf
+
+PDF upload, extraction, and analysis
+
+POST
+
+/chat
+
+Conversational AI
+
+Future Improvements
+
+User authentication and account management.
+
+Persistent document storage.
+
+Support for additional document formats.
+
+Expanded automated testing.
+
+Improved document search and retrieval.
+
+Enhanced conversation management.
+
+Project Status
+
+SYRA Documents is a deployed full-stack AI application.
+
+The project demonstrates PDF processing, API development, frontend and backend integration, and the use of large language models for document understanding.
+
+Built by Grecia Sariah
