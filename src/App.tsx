@@ -763,9 +763,29 @@ function App() {
                         ) : (
                           <div className="markdown-content">
                             <ReactMarkdown
-                              remarkPlugins={[
-                                remarkGfm,
-                              ]}
+                              remarkPlugins={[remarkGfm]}
+                              components={{
+                                h1: ({ children }) => (
+                                  <p className="markdown-heading">
+                                    {children}
+                                  </p>
+                                ),
+                                h2: ({ children }) => (
+                                  <p className="markdown-heading">
+                                    {children}
+                                  </p>
+                                ),
+                                h3: ({ children }) => (
+                                  <p className="markdown-heading">
+                                    {children}
+                                  </p>
+                                ),
+                                h4: ({ children }) => (
+                                  <p className="markdown-heading">
+                                    {children}
+                                  </p>
+                                ),
+                              }}
                             >
                               {message.content}
                             </ReactMarkdown>

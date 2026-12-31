@@ -857,15 +857,17 @@ button {
   font-size: 12px;
 }
 
-/* MARKDOWN */
+/* MARKDOWN - UNIFORM TEXT SIZE */
 
 .markdown-content {
-  line-height: 1.75;
+  font-size: 14px;
+  line-height: 1.85;
   overflow-wrap: anywhere;
 }
 
 .markdown-content p {
   margin: 0 0 14px;
+  font-size: inherit;
   white-space: normal;
 }
 
@@ -876,38 +878,29 @@ button {
 .markdown-content h1,
 .markdown-content h2,
 .markdown-content h3,
-.markdown-content h4 {
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
   color: #f2f2f2;
-  font-weight: 600;
-  line-height: 1.4;
-  margin: 22px 0 10px;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.85;
+  margin: 18px 0 8px;
 }
 
 .markdown-content h1:first-child,
 .markdown-content h2:first-child,
 .markdown-content h3:first-child,
-.markdown-content h4:first-child {
+.markdown-content h4:first-child,
+.markdown-content h5:first-child,
+.markdown-content h6:first-child {
   margin-top: 0;
 }
 
-.markdown-content h1 {
-  font-size: 24px;
-}
-
-.markdown-content h2 {
-  font-size: 21px;
-}
-
-.markdown-content h3 {
-  font-size: 18px;
-}
-
-.markdown-content h4 {
-  font-size: 16px;
-}
-
-.markdown-content strong {
+.markdown-content strong,
+.markdown-content b {
   color: #e5e5e5;
+  font-size: inherit;
   font-weight: 700;
 }
 
@@ -919,6 +912,7 @@ button {
 
 .markdown-content li {
   margin-bottom: 8px;
+  font-size: inherit;
 }
 
 .markdown-content li::marker {
@@ -930,7 +924,7 @@ button {
   color: #dedede;
   padding: 2px 6px;
   border-radius: 5px;
-  font-size: 0.9em;
+  font-size: 14px;
 }
 
 .markdown-content pre {
@@ -1260,14 +1254,17 @@ button {
 
   .markdown-content {
     color: #d4d6dc;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.85;
   }
 
   .markdown-content h1,
   .markdown-content h2,
-  .markdown-content h3 {
-    color: #eeeeef;
+  .markdown-content h3,
+  .markdown-content h4,
+  .markdown-content h5,
+  .markdown-content h6 {
+    font-size: inherit;
   }
 
   /* Input */
@@ -1388,4 +1385,114 @@ button {
   .chat-message {
     max-width: 97%;
   }
+}
+
+/* FINAL DESKTOP FIX: ALL CHAT TEXT MUST HAVE THE SAME SIZE */
+
+@media (min-width: 701px) {
+  .chat-messages .markdown-content,
+  .chat-messages .markdown-content * {
+    font-size: 14px !important;
+    line-height: 1.85 !important;
+  }
+
+  .chat-messages .markdown-content h1,
+  .chat-messages .markdown-content h2,
+  .chat-messages .markdown-content h3,
+  .chat-messages .markdown-content h4,
+  .chat-messages .markdown-content h5,
+  .chat-messages .markdown-content h6,
+  .chat-messages .markdown-content .markdown-heading {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+  }
+
+  .chat-messages .markdown-content strong,
+  .chat-messages .markdown-content b {
+    font-weight: 700 !important;
+  }
+}
+
+/* SYRA — ONE UNIFORM TEXT SIZE */
+
+.markdown-content {
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+}
+
+.markdown-content * {
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+}
+
+.markdown-content *::before,
+.markdown-content *::after,
+.markdown-content li::marker {
+  font-size: 13px !important;
+}
+
+.markdown-content strong,
+.markdown-content b,
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  font-weight: 700 !important;
+}
+
+/* =========================================
+   SYRA DOCUMENTS — FINAL CHAT TYPOGRAPHY
+   EXACTLY 13PX FOR EVERYTHING
+   ========================================= */
+
+.chat-messages .message-content .markdown-content,
+.chat-messages .message-content .markdown-content *,
+.chat-messages .message-content .markdown-content *::before,
+.chat-messages .message-content .markdown-content *::after {
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+}
+
+/* Headings: same size */
+.chat-messages .message-content .markdown-content h1,
+.chat-messages .message-content .markdown-content h2,
+.chat-messages .message-content .markdown-content h3,
+.chat-messages .message-content .markdown-content h4,
+.chat-messages .message-content .markdown-content h5,
+.chat-messages .message-content .markdown-content h6 {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+/* Bold: same size, slightly stronger weight */
+.chat-messages .message-content .markdown-content strong,
+.chat-messages .message-content .markdown-content b {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+/* Lists, numbers and bullet points */
+.chat-messages .message-content .markdown-content ol,
+.chat-messages .message-content .markdown-content ul,
+.chat-messages .message-content .markdown-content li,
+.chat-messages .message-content .markdown-content li::marker {
+  font-size: 13px !important;
+}
+
+/* Paragraphs, questions and inline text */
+.chat-messages .message-content .markdown-content p,
+.chat-messages .message-content .markdown-content span,
+.chat-messages .message-content .markdown-content em,
+.chat-messages .message-content .markdown-content a,
+.chat-messages .message-content .markdown-content code {
+  font-size: 13px !important;
+}
+
+/* Tables */
+.chat-messages .message-content .markdown-content table,
+.chat-messages .message-content .markdown-content th,
+.chat-messages .message-content .markdown-content td {
+  font-size: 13px !important;
 }
