@@ -9,7 +9,9 @@ import remarkGfm from "remark-gfm";
 import logo from "./assets/logo-new.png";
 import "./App.css";
 
-const API_URL = "http://192.168.1.11:8000";
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  "https://syra-ai-backend.onrender.com";
 
 // Generate IDs with support for mobile browsers.
 function createId(): string {
