@@ -38,6 +38,7 @@ interface DocumentResult {
   filename: string;
   total_pages: number;
   analysis: DocumentAnalysis;
+  extracted_text?: string;
 }
 
 interface SavedDocument extends DocumentResult {
@@ -143,6 +144,7 @@ function App() {
   }, [chatMessages, chatLoading, activeView]);
 
   // Start a completely new chat.
+  // The selected document remains available.
   function handleNewChat() {
     if (chatLoading) return;
 
@@ -286,6 +288,13 @@ function App() {
           },
           body: JSON.stringify({
             messages: updatedMessages,
+
+            // Send the selected document to SYRA.
+            document_context:
+              result?.extracted_text || null,
+
+            document_filename:
+              result?.filename || null,
           }),
         }
       );
@@ -351,6 +360,14 @@ function App() {
         (document) => document.id !== id
       )
     );
+
+    if (result && documents.some(
+      (document) =>
+        document.id === id &&
+        document.filename === result.filename
+    )) {
+      setResult(null);
+    }
   }
 
   return (
@@ -737,6 +754,12 @@ function App() {
               <h1>SYRA AI Assistant</h1>
 
               <p>{INITIAL_GREETING}</p>
+
+              {result?.extracted_text && (
+                <p className="selected-file">
+                  Document connected: {result.filename}
+                </p>
+              )}
             </div>
 
             <div className="chat-panel">
