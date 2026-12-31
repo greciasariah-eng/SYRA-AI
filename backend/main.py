@@ -8,7 +8,7 @@ import unicodedata
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from typing import Literal
+from typing import Literal, Optional
 
 import pymupdf
 
@@ -20,7 +20,7 @@ import pymupdf
 app = FastAPI(
     title="SYRA Documents",
     description="An AI-powered bilingual document understanding platform.",
-    version="0.7.0"
+    version="0.8.0"
 )
 
 FOUNDER_NAME = "Grecia Sariah"
@@ -176,26 +176,118 @@ def is_founder_question(message: str) -> bool:
 
 
 # --------------------------------------------------
+# CLOUDFLARE RESPONSE EXTRACTION
+# --------------------------------------------------
+
+def extract_ai_text(result_data):
+
+    if not isinstance(result_data, dict):
+        return ""
+
+    # Standard chat completion response.
+
+    choices = result_data.get("choices") or []
+
+    if choices and isinstance(choices, list):
+
+        first_choice = choices[0]
+
+        if isinstance(first_choice, dict):
+
+            message = first_choice.get("message") or {}
+
+            if isinstance(message, dict):
+
+                content = message.get("content")
+
+                if isinstance(content, str):
+                    return content.strip()
+
+                if isinstance(content, list):
+
+                    text_parts = []
+
+                    for item in content:
+
+                        if isinstance(item, dict):
+
+                            item_text = item.get("text")
+
+                            if isinstance(item_text, str):
+                                text_parts.append(item_text)
+
+                    if text_parts:
+                        return "\n".join(text_parts).strip()
+
+            # Some response formats may expose text directly.
+
+            choice_text = first_choice.get("text")
+
+            if isinstance(choice_text, str):
+                return choice_text.strip()
+
+    # Alternative Workers AI response format.
+
+    response = result_data.get("response")
+
+    if isinstance(response, str):
+        return response.strip()
+
+    if isinstance(response, list):
+
+        text_parts = []
+
+        for item in response:
+
+            if isinstance(item, dict):
+
+                item_text = item.get("text")
+
+                if isinstance(item_text, str):
+                    text_parts.append(item_text)
+
+        if text_parts:
+            return "\n".join(text_parts).strip()
+
+    return ""
+
+
+# --------------------------------------------------
 # CLOUDFLARE AI CONNECTION
 # --------------------------------------------------
 
 def generate_with_cloudflare(
     prompt: str,
     temperature: float = 0.2,
-    max_tokens: int = 700
+    max_tokens: int = 700,
+    response_format: Optional[dict] = None
 ):
 
     if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
+
         raise HTTPException(
             status_code=503,
             detail="Cloudflare AI is not configured. Please check the backend environment variables."
         )
 
+    # Gemma 4 structured conversation input.
+
     payload = {
-        "prompt": prompt,
+        "messages": [
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ],
         "temperature": temperature,
-        "max_tokens": max_tokens
+        "max_completion_tokens": max_tokens,
+        "chat_template_kwargs": {
+            "enable_thinking": False
+        }
     }
+
+    if response_format:
+        payload["response_format"] = response_format
 
     request = urllib.request.Request(
         CLOUDFLARE_URL,
@@ -214,35 +306,72 @@ def generate_with_cloudflare(
             timeout=120
         ) as response:
 
-            result = json.loads(
-                response.read().decode("utf-8")
+            raw_data = response.read().decode(
+                "utf-8",
+                errors="replace"
+            )
+
+        result = json.loads(raw_data)
+
+        if not isinstance(result, dict):
+
+            raise ValueError(
+                "Cloudflare returned an unexpected response format."
             )
 
         if not result.get("success", False):
-            raise ValueError(
-                "Cloudflare AI returned an unsuccessful response."
+
+            print(
+                "CLOUDFLARE UNSUCCESSFUL:",
+                result.get("errors", [])
             )
 
-        result_data = result.get("result", {})
+            raise ValueError(
+                "Cloudflare AI reported an unsuccessful request."
+            )
 
-        answer = result_data.get("response", "")
+        result_data = result.get("result") or {}
+
+        answer = extract_ai_text(result_data)
 
         if not answer:
-            choices = result_data.get("choices", [])
 
-            if choices:
-                answer = (
-                    choices[0]
-                    .get("message", {})
-                    .get("content", "")
-                )
+            print(
+                "CLOUDFLARE EMPTY OUTPUT. Result keys:",
+                list(result_data.keys())
+                if isinstance(result_data, dict)
+                else type(result_data).__name__
+            )
 
-        if not isinstance(answer, str) or not answer.strip():
+            if isinstance(result_data, dict):
+
+                choices = result_data.get("choices") or []
+
+                if choices:
+
+                    print(
+                        "CLOUDFLARE FINISH REASON:",
+                        choices[0].get("finish_reason")
+                        if isinstance(choices[0], dict)
+                        else "Unavailable"
+                    )
+
+            print(
+                "CLOUDFLARE RESPONSE METADATA:",
+                {
+                    key: value
+                    for key, value in result_data.items()
+                    if key not in ("choices", "response")
+                }
+                if isinstance(result_data, dict)
+                else "Unavailable"
+            )
+
             raise ValueError(
                 "Cloudflare AI returned an empty response."
             )
 
-        return answer.strip()
+        return answer
 
     except urllib.error.HTTPError as error:
 
@@ -251,7 +380,10 @@ def generate_with_cloudflare(
             errors="replace"
         )
 
-        print("CLOUDFLARE HTTP ERROR:", error_details)
+        print(
+            "CLOUDFLARE HTTP ERROR:",
+            error_details
+        )
 
         raise HTTPException(
             status_code=502,
@@ -260,20 +392,14 @@ def generate_with_cloudflare(
 
     except urllib.error.URLError as error:
 
-        print("CLOUDFLARE CONNECTION ERROR:", str(error))
+        print(
+            "CLOUDFLARE CONNECTION ERROR:",
+            str(error)
+        )
 
         raise HTTPException(
             status_code=503,
             detail="Could not connect to Cloudflare AI."
-        )
-
-    except (ValueError, json.JSONDecodeError) as error:
-
-        print("CLOUDFLARE RESPONSE ERROR:", str(error))
-
-        raise HTTPException(
-            status_code=502,
-            detail="Cloudflare AI returned an invalid response."
         )
 
     except TimeoutError:
@@ -281,6 +407,18 @@ def generate_with_cloudflare(
         raise HTTPException(
             status_code=504,
             detail="The AI request took too long. Please try again."
+        )
+
+    except (ValueError, json.JSONDecodeError) as error:
+
+        print(
+            "CLOUDFLARE RESPONSE ERROR:",
+            str(error)
+        )
+
+        raise HTTPException(
+            status_code=502,
+            detail="Cloudflare AI returned an invalid or empty response."
         )
 
 
@@ -293,8 +431,17 @@ def extract_json_response(raw_response: str):
     cleaned = raw_response.strip()
 
     if cleaned.startswith("```"):
-        cleaned = cleaned.replace("```json", "", 1)
-        cleaned = cleaned.replace("```", "")
+
+        cleaned = cleaned.replace(
+            "```json",
+            "",
+            1
+        )
+
+        cleaned = cleaned.replace(
+            "```",
+            ""
+        )
 
     cleaned = cleaned.strip()
 
@@ -302,9 +449,14 @@ def extract_json_response(raw_response: str):
     end = cleaned.rfind("}")
 
     if start == -1 or end == -1:
-        raise ValueError("No JSON object found in AI response.")
 
-    return json.loads(cleaned[start:end + 1])
+        raise ValueError(
+            "No JSON object found in AI response."
+        )
+
+    return json.loads(
+        cleaned[start:end + 1]
+    )
 
 
 # --------------------------------------------------
@@ -350,15 +502,24 @@ DOCUMENT CONTENT:
         raw_response = generate_with_cloudflare(
             prompt,
             temperature=0.1,
-            max_tokens=700
+            max_tokens=900,
+            response_format={
+                "type": "json_object"
+            }
         )
 
-        print("SYRA DOCUMENT AI RESPONSE:", raw_response)
+        print(
+            "SYRA DOCUMENT AI RESPONSE:",
+            raw_response
+        )
 
         analysis = extract_json_response(raw_response)
 
         if not isinstance(analysis, dict):
-            raise ValueError("AI response is not a JSON object.")
+
+            raise ValueError(
+                "AI response is not a JSON object."
+            )
 
         required_fields = [
             "document_type",
@@ -377,6 +538,7 @@ DOCUMENT CONTENT:
                 not isinstance(value, str)
                 or not value.strip()
             ):
+
                 raise ValueError(
                     f"AI returned an empty field: {field}"
                 )
@@ -390,7 +552,10 @@ DOCUMENT CONTENT:
 
     except (KeyError, json.JSONDecodeError, ValueError) as error:
 
-        print("SYRA ANALYSIS ERROR:", str(error))
+        print(
+            "SYRA ANALYSIS ERROR:",
+            str(error)
+        )
 
         raise HTTPException(
             status_code=502,
@@ -442,10 +607,13 @@ SYRA:
     answer = generate_with_cloudflare(
         prompt,
         temperature=0.3,
-        max_tokens=700
+        max_tokens=1000
     )
 
-    print("SYRA CHAT RESPONSE:", answer)
+    print(
+        "SYRA CHAT RESPONSE:",
+        answer
+    )
 
     return answer
 
@@ -466,7 +634,7 @@ def home():
             "English",
             "Spanish"
         ],
-        "version": "0.7.0"
+        "version": "0.8.0"
     }
 
 
@@ -477,7 +645,8 @@ def health_check():
         "status": "healthy",
         "founder": FOUNDER_NAME,
         "ai_provider": "Cloudflare Workers AI",
-        "ai_model": MODEL_NAME
+        "ai_model": MODEL_NAME,
+        "version": "0.8.0"
     }
 
 
@@ -513,7 +682,9 @@ async def chat(request: ChatRequest):
 
     if is_founder_question(latest_user_message):
 
-        normalized = normalize_text(latest_user_message)
+        normalized = normalize_text(
+            latest_user_message
+        )
 
         spanish_indicators = [
             "quien",
@@ -563,7 +734,9 @@ async def chat(request: ChatRequest):
 # --------------------------------------------------
 
 @app.post("/upload-pdf")
-async def upload_pdf(file: UploadFile = File(...)):
+async def upload_pdf(
+    file: UploadFile = File(...)
+):
 
     if (
         not file.filename
@@ -578,6 +751,7 @@ async def upload_pdf(file: UploadFile = File(...)):
     pdf_bytes = await file.read()
 
     if not pdf_bytes:
+
         raise HTTPException(
             status_code=400,
             detail="The uploaded PDF is empty."
@@ -613,7 +787,10 @@ async def upload_pdf(file: UploadFile = File(...)):
 
     except Exception as error:
 
-        print("PDF READING ERROR:", str(error))
+        print(
+            "PDF READING ERROR:",
+            str(error)
+        )
 
         raise HTTPException(
             status_code=400,
